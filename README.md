@@ -21,6 +21,6 @@ SmartSphere is an AI-driven platform built for **Hacksagon** to help citizens re
 ## 💻 Setup Instructions
 To run this project locally on your Mac:
 
-1. **Clone the repo:**
+1. **Clone the repo :**
    ```bash
    git clone [https://github.com/YOUR_USERNAME/SmartSphere.git](https://github.com/YOUR_USERNAME/SmartSphere.git)
