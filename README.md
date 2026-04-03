@@ -19,7 +19,7 @@ SmartSphere is an AI-driven platform built for **Hacksagon** to help citizens re
 4.  **Admin Dashboard:** A map-view for the government to see "hotspots."
 
 ## 💻 Setup Instructions
-To run this project locally on your Mac:
+To run this project locally:
 
 1. **Clone the repo :**
    ```bash
