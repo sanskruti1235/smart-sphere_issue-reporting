@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSphere-Report Issue</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">SmartSphere</div>
+        <div class="nav-links">
+            <a href="dashboard.html">My Reports</a>
+            <button onClick="logoutUser()">Logout</button>
+        </div>
+    </nav>
+    <div class="page-container">
+        <h1 class="page-title">Report an Issue</h1>
+        <p class="page-sub">Fill the form. AI will auto-classify your report.</p>
+        <div class="form-card">
+            <div class="form-group">
+                <label for="issue-type">Issue Category</label>
+                <select id="issue-type" onchange="runAI()">
+                    <option value="">Select a category</option>
+                    <option value="Pothole">Pothole/Road damage</option>
+                    <option value="Streetlight">Broken Streetlight</option>
+                    <option value="Water Leak">Water Leak/Pipeline</option>
+                    <option value="Garbage">Garbage/Waste</option>
+                    <option value="Sewage">Sewage/Drainage</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="issue-desc">Description</label>
+                <textarea id="issue-des" rows="3" placeholder="Describe the issue briefly" oninput="runAI()"></textarea>
+            </div>
+            <div id="ai-result" class="ai-box" style="display:none">
+                AI detected ->
+                <strong id="ai-dept"></strong>
+                | Priority:
+                <strong id="ai-priority"></strong>
+            </div>
+            <div class="form-group">
+                <label>Photo</label>
+                <div class="photo-zone" onclick="document.getElementById('photo-input').click()">
+                    Click to upload or take a photo
+                </div>
+                <input
+                    type="file"
+                    id="photo-input"
+                    accept="image/*"
+                    capture="environment"
+                    style="display:none"
+                    onchange="previewPhoto(event)">
+                <img id="photo-preview" style="display:none;width:100%;border-radius:8px;margin-top:10px">
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <div class="location-row">
+                    <input
+                        type="text"
+                        id="location-text"
+                        placeholder="Auto-detect or type address"
+                        readonly>
+                    <button class="btn-geo" onclick="getLocation()">
+                        Auto-detect
+                    </button>
+                </div>
+                <div id="map" style="height:200px; display:none; margin-top:10px; border-radius:8px"></div>
+            </div>
+            <button class="btn-primary" onclick="submitReport()">
+                Submit Report
+            </button>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/report.js"></script>
+</body>
